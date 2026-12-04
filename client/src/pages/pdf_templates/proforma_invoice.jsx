@@ -18,8 +18,8 @@ import {
   tableCellClasses,
 } from '@mui/material';
 
-import { fDate } from 'src/utils/format-time';
 import { fCurrencyWords } from 'src/utils/format-number';
+import { formatPickedDate } from 'src/utils/picked-date';
 
 import Logo from 'src/components/logo';
 
@@ -51,14 +51,8 @@ const StyledTableRow = styled(TableRow)({
   height: '20px', // Adjust based on preference for row height
 });
 
-const formatDate = (isoString) => {
-  const date = new Date(isoString);
-
-  const options = { day: '2-digit', month: 'short', year: 'numeric' };
-  const formattedDate = date.toLocaleDateString('en-GB', options);
-
-  return formattedDate;
-};
+const formatDate = (isoString) =>
+  formatPickedDate(isoString, { day: '2-digit', month: 'short' });
 
 // const convertToTimeString = (totalMinutes) => {
 //   // Separating Total minutes into hours and minutes.
@@ -252,7 +246,7 @@ export default function ProformaInvoice() {
                           sx={{ fontSize: '0.60rem' }}
                         >
                           &nbsp;<b>Dated:</b>&nbsp;
-                          {fDate(invoice.created_at, 'dd-MM-yyyy')}
+                          {formatPickedDate(invoice.created_at, { day: '2-digit', month: '2-digit', pattern: 'dd-MM-yyyy' })}
                         </Typography>
                       </Stack>
                       <Stack direction="row" borderBottom="1px solid">

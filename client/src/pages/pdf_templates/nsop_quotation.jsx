@@ -20,25 +20,22 @@ import {
   Divider,
 } from '@mui/material';
 
+import { formatPickedDate, formatPickedTime } from 'src/utils/picked-date';
+
 import Logo from 'src/components/logo';
 
 const authToken =
   'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJpYXQiOjE3MTU5MjQyNTh9.0Bb_SLDcXj1bStERy7vjI5yzHTblZUJdo2RJmKW8MFY';
 
-const formatFullDate = (dateString) => {
-  const date = new Date(dateString);
-  const weekday = date.toLocaleDateString('en-GB', { weekday: 'short' });
-  const day = date.getDate();
-  const month = date.toLocaleString('en-GB', { month: 'short' });
-  const year = date.getFullYear();
+const formatFullDate = (dateString) =>
+  formatPickedDate(dateString, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    pattern: 'weekday-day-month-year',
+  });
 
-  return `${weekday} ${day} ${month} ${year}`;
-};
-
-const formatTime = (dateString) => {
-  const date = new Date(dateString);
-  return date.toLocaleTimeString('en-GB'); // 24-hour format
-};
+const formatTime = (dateString) => formatPickedTime(dateString, { seconds: true });
 
 const convertToTimeString2 = (totalMinutes) => {
   // Separating Total minutes into hours and minutes.

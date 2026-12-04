@@ -7,6 +7,7 @@ import { useParams } from 'react-router-dom';
 import { Box, Link, alpha, Stack, useTheme, Typography } from '@mui/material';
 
 import { bgBlur, bgGradient } from 'src/theme/css';
+import { formatPickedTime, pickedDateParts } from 'src/utils/picked-date';
 
 import Logo from 'src/components/logo';
 import Iconify from 'src/components/iconify';
@@ -15,16 +16,13 @@ const authToken =
   'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJpYXQiOjE3MTU5MjQyNTh9.0Bb_SLDcXj1bStERy7vjI5yzHTblZUJdo2RJmKW8MFY';
 
 const formatDate = (date) => {
-  const optionsWeekday = { weekday: 'long' };
-  const weekday = new Date(date).toLocaleDateString('en-GB', optionsWeekday);
+  const parts = pickedDateParts(date, { weekday: 'long', month: 'long', day: 'numeric' });
+  if (!parts) return { weekday: '', formattedDate: '' };
 
-  const day = new Date(date).getDate();
-  const month = new Date(date).toLocaleString('en-GB', { month: 'long' });
-  const year = new Date(date).getFullYear();
-
-  const formattedDate = `${day} ${month}, ${year}`;
-
-  return { weekday, formattedDate };
+  return {
+    weekday: parts.weekday,
+    formattedDate: `${parts.day} ${parts.month}, ${parts.year}`,
+  };
 };
 
 const formatePhone = (phone) => {
@@ -588,7 +586,7 @@ export default function BriefSheet() {
                         }`}
                       </Typography>
                       <Typography variant="body2">
-                        {`Departure : ${new Date(trip.start_at).toLocaleTimeString('en-GB')} HRS`}
+                        {`Departure : ${formatPickedTime(trip.start_at, { seconds: true })} HRS`}
                       </Typography>
                     </Box>
                   </Box>
@@ -626,7 +624,7 @@ export default function BriefSheet() {
                         }`}
                       </Typography>
                       <Typography variant="body2">
-                        {`Arrival : ${new Date(trip.end_at).toLocaleTimeString('en-GB')} HRS`}
+                        {`Arrival : ${formatPickedTime(trip.end_at, { seconds: true })} HRS`}
                       </Typography>
                     </Box>
                   </Box>
@@ -671,7 +669,7 @@ export default function BriefSheet() {
                       <br />
                       <br />
                       <b>Departure : </b>
-                      {`${new Date(trip.start_at).toLocaleTimeString('en-GB')} HRS`}
+                      {`${formatPickedTime(trip.start_at, { seconds: true })} HRS`}
                     </Typography>
                     <Typography variant="body2" />
                   </Box>
@@ -713,7 +711,7 @@ export default function BriefSheet() {
                       <br />
                       <br />
                       <b>Arrival : </b>
-                      {`${new Date(trip.end_at).toLocaleTimeString('en-GB')} HRS`}
+                      {`${formatPickedTime(trip.end_at, { seconds: true })} HRS`}
                     </Typography>
                   </Box>
                 </Box>

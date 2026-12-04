@@ -1426,12 +1426,18 @@ export default function NewPage() {
                       format="DD/MM/YYYY HH:mm"
                       ampm={false}
                       minDateTime={
-                        index === 0
-                          ? dayjs()
-                          : quotation.trips[index - 1] && quotation.trips[index - 1].start_at
+                        index === 0 ? dayjs() : dayjs(quotation.trips[index - 1]?.start_at)
                       }
-                      value={trip.start_at}
-                      onChange={(newValue) => handleInputChangeTrips(index, 'start_at', newValue)}
+                      value={trip.start_at ? dayjs(trip.start_at) : null}
+                      onChange={(newValue) =>
+                        handleInputChangeTrips(
+                          index,
+                          'start_at',
+                          newValue && newValue.isValid()
+                            ? newValue.format('YYYY-MM-DDTHH:mm:ssZ')
+                            : null
+                        )
+                      }
                       slotProps={{
                         textField: {
                           required: true,

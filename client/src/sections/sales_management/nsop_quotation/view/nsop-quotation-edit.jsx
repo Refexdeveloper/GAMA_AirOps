@@ -892,14 +892,16 @@ export default function EditPage() {
                           label="Departure Date & Time"
                           format="DD/MM/YYYY HH:mm"
                           ampm={false}
-                          value={dayjs(trip.start_at)}
+                          value={trip.start_at ? dayjs(trip.start_at) : null}
                           onChange={
                             (newValue) => {
                               // console.log(newValue.format('YYYY-MM-DD HH:mm:ss'));
                               handleInputChangeTrips(
                                 index,
                                 'start_at',
-                                newValue.format('YYYY-MM-DD HH:mm:ss')
+                                newValue && newValue.isValid()
+                                  ? newValue.format('YYYY-MM-DDTHH:mm:ssZ')
+                                  : null
                               );
                             }
                             // handleInputChangeTrips(index, 'start_at', newValue)

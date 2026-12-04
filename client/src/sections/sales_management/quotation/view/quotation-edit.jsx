@@ -1452,8 +1452,16 @@ export default function EditPage() {
                       //     ? dayjs()
                       //     : quotation.trips[index - 1] && quotation.trips[index - 1].start_at
                       // }
-                      value={dayjs(trip.start_at)}
-                      onChange={(newValue) => handleInputChangeTrips(index, 'start_at', newValue)}
+                      value={trip.start_at ? dayjs(trip.start_at) : null}
+                      onChange={(newValue) =>
+                        handleInputChangeTrips(
+                          index,
+                          'start_at',
+                          newValue && newValue.isValid()
+                            ? newValue.format('YYYY-MM-DDTHH:mm:ssZ')
+                            : null
+                        )
+                      }
                       slotProps={{
                         textField: {
                           required: true,

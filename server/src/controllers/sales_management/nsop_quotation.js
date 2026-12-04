@@ -21,6 +21,7 @@ const generatePdf = async (id) => {
     });
 
     const page = await browser.newPage();
+    await page.emulateTimezone("Asia/Kolkata");
 
     const website_url = `${APP_URL}/pdf/nsop_quotation/${id}`;
 

@@ -32,6 +32,8 @@ import {
 
 import { useRouter } from 'src/routes/hooks';
 
+import { toPickedDateTime } from 'src/utils/picked-date';
+
 import Iconify from 'src/components/iconify';
 
 const Transition = forwardRef((props, ref) => <Slide direction="up" ref={ref} {...props} />);
@@ -692,8 +694,10 @@ export default function EditPage() {
                         label="Departure Date & Time"
                         format="DD/MM/YYYY HH:mm"
                         ampm={false}
-                        value={dayjs(trip.start_at)}
-                        onChange={(newValue) => handleInputChangeTrips(index, 'start_at', newValue)}
+                        value={trip.start_at ? dayjs(trip.start_at) : null}
+                        onChange={(newValue) =>
+                          handleInputChangeTrips(index, 'start_at', toPickedDateTime(newValue))
+                        }
                         slotProps={{
                           textField: {
                             fullWidth: true,
@@ -794,11 +798,10 @@ export default function EditPage() {
                         label="Arrival Date & Time"
                         format="DD/MM/YYYY HH:mm"
                         ampm={false}
-                        value={dayjs(trip.end_at)}
-                        onChange={(newValue) => {
-                          if (newValue) handleInputChangeTrips(index, 'end_at', newValue);
-                          else handleInputChangeTrips(index, 'end_at', null);
-                        }}
+                        value={trip.end_at ? dayjs(trip.end_at) : null}
+                        onChange={(newValue) =>
+                          handleInputChangeTrips(index, 'end_at', toPickedDateTime(newValue))
+                        }
                         slotProps={{
                           textField: {
                             fullWidth: true,

@@ -35,6 +35,7 @@ import {
 import { useRouter } from 'src/routes/hooks';
 
 import { FIndian, FFIndian } from 'src/utils/format-number';
+import { toPickedDateTime } from 'src/utils/picked-date';
 
 import { useAuth } from 'src/context/AuthContext';
 
@@ -646,8 +647,10 @@ export default function NewPage() {
                       label="Departure Date & Time"
                       format="DD/MM/YYYY HH:mm"
                       ampm={false}
-                      value={trip.start_at}
-                      onChange={(newValue) => handleInputChangeTrips(index, 'start_at', newValue)}
+                      value={trip.start_at ? dayjs(trip.start_at) : null}
+                      onChange={(newValue) =>
+                        handleInputChangeTrips(index, 'start_at', toPickedDateTime(newValue))
+                      }
                       slotProps={{
                         textField: {
                           fullWidth: true,

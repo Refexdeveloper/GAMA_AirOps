@@ -7,31 +7,17 @@ import { useParams } from 'react-router-dom';
 import { Box, Link, Stack, alpha, Divider, useTheme, Typography } from '@mui/material';
 
 import { bgGradient } from 'src/theme/css';
+import { formatPickedDate, formatPickedTime } from 'src/utils/picked-date';
 
 import Logo from 'src/components/logo';
 
 const authToken =
   'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJpYXQiOjE3MTU5MjQyNTh9.0Bb_SLDcXj1bStERy7vjI5yzHTblZUJdo2RJmKW8MFY';
 
-const formatDate = (isoString) => {
-  const date = new Date(isoString);
+const formatDate = (isoString) =>
+  formatPickedDate(isoString, { day: '2-digit', month: 'short' });
 
-  const options = { day: '2-digit', month: 'short', year: 'numeric' };
-  const formattedDate = date.toLocaleDateString('en-GB', options);
-
-  return formattedDate;
-};
-
-const formateTime = (isoString) => {
-  const date = new Date(isoString);
-
-  const options = { hour: '2-digit', minute: '2-digit', hour12: false };
-  const timeString = date.toLocaleTimeString('en-IN', options);
-
-  const formattedTime = timeString.replace(':', '');
-
-  return formattedTime;
-};
+const formateTime = (isoString) => formatPickedTime(isoString).replace(':', '');
 
 const formatePhone = (phone) => {
   const countryCode = '+91';

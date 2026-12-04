@@ -25,6 +25,7 @@ import {
 } from '@mui/material';
 
 import { bgBlur, bgGradient } from 'src/theme/css';
+import { formatPickedDate, formatPickedTime, pickedDateParts } from 'src/utils/picked-date';
 
 import Logo from 'src/components/logo';
 
@@ -32,16 +33,13 @@ const authToken =
   'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJpYXQiOjE3MTU5MjQyNTh9.0Bb_SLDcXj1bStERy7vjI5yzHTblZUJdo2RJmKW8MFY';
 
 const formatDate = (date) => {
-  const optionsWeekday = { weekday: 'short' };
-  const weekday = new Date(date).toLocaleDateString('en-GB', optionsWeekday);
+  const parts = pickedDateParts(date, { weekday: 'short', month: 'short', day: 'numeric' });
+  if (!parts) return { weekday: '', formattedDate: '' };
 
-  const day = new Date(date).getDate();
-  const month = new Date(date).toLocaleString('en-GB', { month: 'short' });
-  const year = new Date(date).getFullYear();
-
-  const formattedDate = `${day} ${month}, ${year}`;
-
-  return { weekday, formattedDate };
+  return {
+    weekday: parts.weekday,
+    formattedDate: `${parts.day} ${parts.month}, ${parts.year}`,
+  };
 };
 
 const formatePhone = (phone) => {
@@ -187,20 +185,15 @@ export default function Quotation() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const formatTime = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleTimeString('en-GB'); // 24-hour format
-  };
+  const formatTime = (dateString) => formatPickedTime(dateString, { seconds: true });
 
-  const formatFullDate = (dateString) => {
-    const date = new Date(dateString);
-    const weekday = date.toLocaleDateString('en-GB', { weekday: 'short' });
-    const day = date.getDate();
-    const month = date.toLocaleString('en-GB', { month: 'short' });
-    const year = date.getFullYear();
-
-    return `${weekday} ${day} ${month} ${year}`;
-  };
+  const formatFullDate = (dateString) =>
+    formatPickedDate(dateString, {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+      pattern: 'weekday-day-month-year',
+    });
 
   return (
     <Box display="flex" justifyContent="center" alignItems="center">
@@ -619,14 +612,7 @@ export default function Quotation() {
                             {convertToTimeString2(trip.duration)}
                           </StyledTableCell>
                           <StyledTableCell align="center">
-                            {/* {new Date(trip.start_at).toLocaleTimeString('en-GB')}
-                             */}
-                            {new Date(trip.start_at).toLocaleTimeString('en-GB', {
-                              hour: '2-digit',
-                              minute: '2-digit',
-                              hour12: false,
-                            })}{' '}
-                            HRS
+                            {formatPickedTime(trip.start_at)} HRS
                           </StyledTableCell>
                         </StyledTableRow>
                       ))}
@@ -663,12 +649,7 @@ export default function Quotation() {
                               {trip.arrival_airport.city.city_name}
                             </StyledTableCell>
                             <StyledTableCell align="center">
-                              {new Date(trip.start_at).toLocaleTimeString('en-GB', {
-                                hour: '2-digit',
-                                minute: '2-digit',
-                                hour12: false,
-                              })}{' '}
-                              HRS
+                              {formatPickedTime(trip.start_at)} HRS
                             </StyledTableCell>
                             <StyledTableCell align="center">
                               {convertToTimeString2(trip.duration)}
